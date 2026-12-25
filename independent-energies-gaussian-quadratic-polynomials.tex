@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hb}{\mathbb H}
+\newcommand{\Sine}{\mathsf{Sine}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Imop}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\smin}{\sigma_{\min}}
+
+\title{Independence of local eigenvalue statistics at distinct energies for quadratic polynomials in Gaussian matrices}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p$ be a self-adjoint polynomial of degree at most two, with real coefficients, in independent GUE or GOE matrices, and suppose that $p$ is not a polynomial of degree at least two in another polynomial. We prove that a microscopic window at an energy with sine process statistics is asymptotically independent of all eigenvalues at a fixed distance from it. With the universality theorem of Guionnet, Huang and Wang this gives independent sine processes at distinct bulk energies outside a finite set and, for the anticommutator $XY+YX$, at all distinct energies inside its limiting support. For $F(q)$, with $q$ of the above kind, we obtain at regular energies superpositions of independent sine processes, one for each preimage under $F$ of the energy that lies in the bulk of $q$. The proof moves only the eigenvalues near one energy, using a lower bound for the adjoint of the differential of $p$.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60B20 (primary); 15B52, 46L54 (secondary).
+
+\noindent\emph{Keywords.} local eigenvalue statistics, sine process, noncommutative polynomial, anticommutator, Gaussian ensemble, asymptotic independence.
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{nt:model}
+Let $\beta\in\{1,2\}$ and let $\Hb=\Hb_n^\beta$ be the real vector space of $n\times n$ real symmetric ($\beta=1$) or complex Hermitian ($\beta=2$) matrices, with the inner product $\langle B,C\rangle=\Tr BC$ and the norm $\|B\|=(\Tr B^2)^{1/2}$; $\|B\|_\op$ is the operator norm. Let $X=(X_1,\dots,X_m)$ be independent random elements of $\Hb$ with density proportional to $\exp(-\beta n\Tr X_r^2/4)$. These are the Gaussian orthogonal and unitary ensembles, normalised by $\E|(X_r)_{ij}|^2=1/n$ for $i\ne j$.
+
+\phantomsection\label{nt:poly}
+Throughout, $p$ is a nonconstant self-adjoint polynomial of degree at most two in noncommuting variables with real coefficients,
+\begin{equation}\label{eq:p}
+p(x_1,\dots,x_m)=\sum_{r,s=1}^m c_{rs}x_rx_s+\sum_{r=1}^m b_rx_r+c_0,\qquad c_{rs}=c_{sr}\in\R ,
+\end{equation}
+\phantomsection\label{nt:A}and $A=p(X)$ has eigenvalues $\lambda_1,\dots,\lambda_n$. Following \cite{GHW}, $p$ is \emph{composite} if $p=F(q)$ for a polynomial $q$ in $x_1,\dots,x_m$ and a polynomial $F$ in one variable of degree at least two. Thus $xy+yx$ and $x^2+y$ are noncomposite, while $x^2$ and $x^2+xy+yx+y^2=(x+y)^2$ are composite.
+
+\phantomsection\label{nt:mu}
+The empirical measures $\mu_n=n^{-1}\sum_i\delta_{\lambda_i}$ converge almost surely to the distribution $\mu_p$ of $p(s_1,\dots,s_m)$, where $s_1,\dots,s_m$ are free standard semicircular variables \cite{Voi}; for the commutator and the anticommutator of two randomly rotated matrices see also \cite{Vas}. Local laws for polynomials of Wigner matrices are known in considerable generality \cite{Anderson,EKN,FKN}. Guionnet, Huang and Wang \cite{GHW} proved that the bulk local statistics of noncomposite polynomials of Wigner matrices are universal, using the characterisation of these statistics by loop equations due to Bourgade and Huang \cite{BH}. Earlier results of this kind cover polynomials that are small perturbations of a single matrix \cite{FG} and sums of randomly rotated matrices \cite{CheLandon}.
+
+These theorems concern one window at one energy. Here we ask about the joint behaviour of the windows at two or more energies. For the Gaussian unitary ensemble itself the counting functions in windows around distinct points are asymptotically independent \cite{BDN}, and for Hermitian Wigner matrices a version averaged over the energies holds \cite{Jiang}. For a polynomial in several matrices the two windows are functions of the same matrices $X_r$, and the one-window theorem does not determine their joint law. The question also arises for composite polynomials. If $p=F(q)$, the eigenvalues of $A$ near $E$ come from the eigenvalues of $q(X)$ near all points of $F^{-1}(E)$, and, as noted in \cite[Remark 1.3]{GHW}, the identity $p=F(q)$ alone does not show that these contributions are independent. Guionnet, Huang and Wang write that the composite case should lead to superpositions of several independent bulk processes, and that this would require multi-mode loop equations \cite[Section 1]{GHW}. For Gaussian matrices and $p=F(q)$ with $q$ noncomposite of degree at most two, \cref{thm:composite} below gives such superpositions at regular energies without multi-mode loop equations.
+
+\subsection*{Results}
+\phantomsection\label{nt:sine}
+Let $\Sine_\beta$ be the sine process of intensity one, determinantal for $\beta=2$ and Pfaffian for $\beta=1$ \cite[Section 3.9]{AGZ}.
+
+\begin{definition}\label{def:sine}
+A point $b\in\R$ is a \emph{sine energy} of $p$ if $\mu_p$ has, in a neighbourhood of $b$, a continuous positive density $\rho$, and the point processes
+\begin{equation}\label{eq:xi}
+\xi_{n,b}=\sum_{i=1}^n\delta_{n\rho(b)(\lambda_i-b)}
+\end{equation}
+converge in distribution to $\Sine_\beta$.
+\end{definition}
+
+\phantomsection\label{nt:G}For $d>0$ let $\cG_{n,d}(b)$ be the $\sigma$-field generated by the eigenvalues far from $b$, that is, by the point measure $\sum_{|\lambda_i-b|\ge d}\delta_{\lambda_i}$.
+
+\begin{theorem}\label{thm:exterior}
+Let $p$ be noncomposite, let $b$ be a sine energy of $p$ and let $d>0$. For every $\varphi\in C_c^\infty(\R)$ with $\varphi\ge0$,
+\begin{equation}\label{eq:exterior}
+\E\,\Bigl|\E\bigl[e^{-\xi_{n,b}(\varphi)}\bigm|\cG_{n,d}(b)\bigr]-\E\,e^{-\Sine_\beta(\varphi)}\Bigr|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:joint}
+Let $p$ be noncomposite and let $e_1,\dots,e_k$ be distinct sine energies of $p$. Then $(\xi_{n,e_1},\dots,\xi_{n,e_k})$ converges in distribution to a vector of $k$ independent copies of $\Sine_\beta$.
+\end{theorem}
+
+Combined with \cite{GHW}, this becomes a statement about all bulk energies. A bulk energy is a point $E$ at which the density of $\mu_p$, understood as the boundary value of the imaginary part of the Stieltjes transform divided by $\pi$, exists and lies in $(0,\infty)$.
+
+\begin{theorem}\label{thm:generic}
+Let $p$ be noncomposite. There is a finite set $\mathcal X_p\subset\R$ such that any finitely many distinct bulk energies outside $\mathcal X_p$ satisfy the conclusion of \cref{thm:joint}.
+\end{theorem}
+
+\phantomsection\label{nt:edge}
+For the anticommutator the exceptional set is empty. The limit law of $XY+YX$ is supported on $[-\lambda_*,\lambda_*]$ with $\lambda_*=\bigl((11+5\sqrt5)/2\bigr)^{1/2}$, see \cite{NiSp} and \cite[Section 1.1.3]{Anderson}.
+
+\begin{theorem}\label{thm:anti}
+Let $p=xy+yx$ and $\beta\in\{1,2\}$. Every $E\in(-\lambda_*,\lambda_*)$ is a sine energy, so for any distinct $e_1,\dots,e_k\in(-\lambda_*,\lambda_*)$ the processes $\xi_{n,e_1},\dots,\xi_{n,e_k}$ are asymptotically independent $\Sine_\beta$ processes.
+\end{theorem}
+
+\begin{theorem}\label{thm:composite}
+\phantomsection\label{nt:comp}Let $q$ be a noncomposite polynomial of the form \eqref{eq:p}, with limit law $\mu_q$ and density $\rho$, let $F$ be a nonconstant real polynomial and let $E\in\R$. Suppose that each $e\in F^{-1}(E)\cap\R$ either lies outside $\supp\mu_q$ or is a sine energy of $q$ with $F'(e)\neq0$, and that the set $\mathcal B$ of points of the second kind is not empty. Put
+\[
+\sigma=\sum_{e\in\mathcal B}\frac{\rho(e)}{|F'(e)|},\qquad w_e=\frac{\rho(e)}{\sigma|F'(e)|}\qquad(e\in\mathcal B).
+\]
+If $\lambda_1,\dots,\lambda_n$ are the eigenvalues of $F(q(X))$, then $\sum_i\delta_{n\sigma(\lambda_i-E)}$ converges in distribution to the superposition of independent sine processes $\Sine_\beta^{e}$, $e\in\mathcal B$, where $\Sine_\beta^e$ is $\Sine_\beta$ rescaled to have intensity $w_e$.
+\end{theorem}
+
+\begin{corollary}\label{cor:square}
+Let $0<a<\lambda_*$ and let $\rho$ be the density of the limit law of $XY+YX$. If $\lambda_i$ are the eigenvalues of $(XY+YX)^2$, then $\sum_i\delta_{n\rho(a)(\lambda_i-a^2)/a}$ converges in distribution to the superposition of two independent sine processes of intensity $1/2$.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:composite} with $q=xy+yx$, $F(t)=t^2$ and $E=a^2$. Both $a$ and $-a$ are sine energies by \cref{thm:anti}, and $\rho(-a)=\rho(a)$ because $(X,Y)\mapsto(X,-Y)$ preserves the law and changes the sign of $XY+YX$. Hence $\sigma=\rho(a)/a$ and $w_a=w_{-a}=1/2$.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_density.pdf}
+\caption{Eigenvalues of $XY+YX$ at $n=400$, pooled over $4000$ samples, against the limit density $\rho$. The triangles mark the energies $-1,0,1$ used in the figures below.}
+\label{fig:density}
+\end{figure}
+
+\Cref{fig:joint,fig:corr,fig:composite} illustrate \cref{thm:anti,cor:square}. In \cref{fig:joint} the length of the gap between consecutive eigenvalues that contains $1$ is compared with the one that contains $-1$. \Cref{fig:corr} shows how the correlation between the two windows disappears. It also shows that the statement is about windows at fixed energies. The two eigenvalues carrying fixed labels near $\pm1$ stay visibly correlated at these sizes. Their positions record the fluctuation of the counting function, whose variance for the Gaussian unitary ensemble is only of order $\log n$ \cite{Gus}, so that a common part of order one leaves a correlation of order $1/\log n$. One expects the same for the anticommutator.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_joint.pdf}
+\caption{The gaps of $XY+YX$ containing $1$ and $-1$, in units of the mean spacing, $\beta=2$, $n=400$, $4000$ samples. Left: the law of the gap at $1$, for all samples and for the thirds of the samples with the shortest and the longest gap at $-1$. Right: the pairs. The sample correlation is $0.015$, with standard error about $0.016$.}
+\label{fig:joint}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.74\textwidth]{fig_correlations.pdf}
+\caption{Correlation between the numbers of eigenvalues of $XY+YX$ ($\beta=2$) in windows of expected length one at $1$ and at $-1$, and between the two eigenvalues whose positions in the ordered spectrum correspond to these energies. The bars are two standard errors. The sample size decreases from $4\cdot10^6$ at $n\le8$ to $2\cdot10^4$ at $n=256$.}
+\label{fig:corr}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_composite.pdf}
+\caption{\Cref{cor:square} with $a=1$, at $n=400$ with $4000$ samples. The eigenvalues of $(XY+YX)^2$ near $1$ are rescaled to mean spacing one. Left: nearest neighbour spacings, with the spacing density of a superposition of two independent sine processes of intensity $1/2$ and that of a single sine process. Right: variance of the number of points in an interval of length $s$.}
+\label{fig:composite}
+\end{figure}
+
+\subsection*{Method}
+The argument does not use determinantal structure of $A$, which is not available, and it does not analyse the joint Dyson equations at two energies. Instead it shows that the local configuration at $b$ is asymptotically invariant under translations, conditionally on the eigenvalues far from $b$. To move the eigenvalues near $b$ by the same small amount one needs a vector field $V$ on $\Hb^m$ with $dA[V]=f(A)/n$, where $f$ is a cutoff at $b$. Such a field exists when the adjoint of the differential $dA$ is bounded below, which for noncomposite quadratic $p$ holds with probability tending to one (\cref{sec:gap}). The price of the deformation in relative entropy, computed by Gaussian integration by parts, is controlled by a Dirichlet form of $f$ (\cref{sec:lift}), and a logarithmic cutoff makes this form arbitrarily small (\cref{sec:cutoff}). Translation invariance that survives conditioning on the far eigenvalues, together with mixing of the limit process, gives the independence (\cref{sec:proofs}). The Gaussian assumption enters through the integration by parts and the lower bound. The anticommutator is treated in \cref{sec:anti} and composite polynomials in \cref{sec:composite}. A table of notation is at the end of the paper.
+
+\section{The differential of a quadratic polynomial}\label{sec:gap}
+
+\phantomsection\label{nt:diag}
+We first put $p$ in diagonal form. Write $C=(c_{rs})=O^{\mathsf T}\diag(a_1,\dots,a_m)O$ with $O$ orthogonal. The variables $U_r=\sum_sO_{rs}X_s$ are again independent with the same Gaussian law, and in terms of them
+\begin{equation}\label{eq:diagonal}
+p=\sum_{r=1}^m\bigl(a_ru_r^2+b'_ru_r\bigr)+c_0,\qquad b'=Ob .
+\end{equation}
+The same substitution preserves free semicircular families and the property of being composite, so we may assume that $p$ has the form \eqref{eq:diagonal}; we write $b_r$ for $b'_r$. If $p=F(q)$ with $\deg F\ge2$ then, degrees multiplying in the free algebra, $F$ is quadratic and $q$ has degree one, so the quadratic part of $p$ has rank one and the linear part is proportional to the linear part of $q$. Conversely such a $p$ is composite. Consequently, for a noncomposite nonconstant $p$ in the form \eqref{eq:diagonal} at least one of the following holds: (i) some $r$ has $a_r=0$ and $b_r\ne0$; (ii) at least two of the $a_r$ are nonzero.
+
+\phantomsection\label{nt:D}
+Let $D=D_X:\Hb^m\to\Hb$ be the differential of $X\mapsto p(X)$ and $D^*$ its adjoint,
+\begin{equation}\label{eq:D}
+DH=\sum_r\bigl(a_r(X_rH_r+H_rX_r)+b_rH_r\bigr),\qquad D^*B=\bigl(a_r(X_rB+BX_r)+b_rB\bigr)_{r\le m}.
+\end{equation}
+
+\begin{lemma}\label{lem:gap}
+Let $p$ be noncomposite. There is $s>0$ such that, with probability tending to one, $\max_r\|X_r\|_\op\le10$ and $\|D_X^*B\|\ge s\|B\|$ for all $B\in\Hb$.
+\end{lemma}
+
+\begin{proof}
+For a unit vector $v$ the variable $v^*X_rv$ is a centred real Gaussian of variance $2/(\beta n)$. A $1/4$-net $\mathcal N$ of the unit sphere of $\R^n$ or $\C^n$ can be taken with at most $9^{\beta n}$ points, and $\|X_r\|_\op\le2\max_{v\in\mathcal N}|v^*X_rv|$. A union bound gives $\P(\|X_r\|_\op>10)\le 2\cdot 9^{\beta n}e^{-25\beta n/4}\to0$.
+
+In case (i), $\|D^*B\|\ge|b_r|\,\|B\|$. \phantomsection\label{nt:Y}In case (ii) let $a_1,a_2\ne0$, say. Then $a_r\{X_r,B\}+b_rB=a_r\{Y_r,B\}$ with $Y_r=X_r+\frac{b_r}{2a_r}I$ and $\{Y,B\}=YB+BY$, so
+\[
+\|D^*B\|^2\ge\min(a_1^2,a_2^2)\,E(B),\qquad E(B)=\|\{Y_1,B\}\|^2+\|\{Y_2,B\}\|^2,
+\]
+and it is enough to bound $E(B)/\|B\|^2$ from below. \phantomsection\label{nt:Mbound}On the event above $\|Y_r\|_\op\le M=10+\max_{r\le2}|b_r/2a_r|$.
+
+\emph{Cuts.} For an orthogonal projection $Q$ on $\R^n$ or $\C^n$ of rank $k\le n/2$ define $\mathsf O_QH=QH(I-Q)+(I-Q)HQ$ and $\mathsf T_QH=H-\mathsf O_QH$. These are complementary orthogonal projections of $\Hb$, \phantomsection\label{nt:hk}of ranks $\beta k(n-k)$ and $h(k)+h(n-k)$, where $h(k)=k+\beta k(k-1)/2$. Write $|\mathsf O_Q|^2=\sum_{r=1,2}\|\mathsf O_QY_r\|^2$ and $|\mathsf T_Q|^2$ similarly. We claim that for some $u>0$, with probability tending to one,
+\begin{equation}\label{eq:cuts}
+|\mathsf O_Q|^2\ge u^2k,\qquad|\mathsf T_Q|^2\ge u^2n\qquad\text{for all such }Q.
+\end{equation}
+The coordinates of $X_r$ in an orthonormal basis of $\Hb$ are independent centred Gaussians of variance $2/(\beta n)$, and the shift does not change $\mathsf O_QY_r=\mathsf O_QX_r$. Hence, for fixed $Q$, $(\beta n/2)|\mathsf O_Q|^2$ has the chi-square law with $2\beta k(n-k)$ degrees of freedom and $(\beta n/2)|\mathsf T_Q|^2$ a noncentral chi-square law with $2(h(k)+h(n-k))\ge\beta n^2/2$ degrees of freedom. If $g$ is a standard Gaussian vector in $\R^\nu$, $w\in\R^\nu$, $\lambda>0$ and $0<t\le1$, then $\E e^{-\lambda|g+w|^2}\le(1+2\lambda)^{-\nu/2}$, and Markov's inequality with $\lambda=1/(2t^2)$ gives $\P(|g+w|^2\le t^2\nu)\le(\sqrt e\,t)^\nu$. Therefore, for small $u$ and $k\ge1$,
+\begin{equation}\label{eq:fixedQ}
+\P\bigl(|\mathsf O_Q|<2u\sqrt k\bigr)\le(\sqrt{2e}\,u)^{2\beta k(n-k)},\qquad\P\bigl(|\mathsf T_Q|<2u\sqrt n\bigr)\le(2\sqrt e\,u)^{\beta n^2/2}.
+\end{equation}
+The projections of rank $k$ have a net of mesh $\eps\sqrt k$ in the norm $\|\cdot\|$ with at most $(c_1/\eps)^{\beta k(n-k)}$ points, $0<\eps\le1$, with an absolute constant $c_1$. Indeed, every such $Q$ equals $e^{W}Q_0e^{-W}$ for a fixed $Q_0$ and a skew-Hermitian $W$ that is block off-diagonal with respect to $Q_0$ and satisfies $\|W\|\le\pi\sqrt{k/2}$, by the description through principal angles; the map $W\mapsto e^WQ_0e^{-W}$ is $2$-Lipschitz, and one takes a volumetric net of the ball of such $W$, which has real dimension $\beta k(n-k)$. Both $|\mathsf O_Q|$ and $|\mathsf T_Q|$ are $6M$-Lipschitz functions of $Q$, since $\mathsf O_QH=[Q,[Q,H]]$. Take $\eps=u/(6M)$. If \eqref{eq:cuts} fails at some $Q$ of rank $k$, then one of the events in \eqref{eq:fixedQ} occurs at a point of the net. Since $k(n-k)\le n^2/4$, the union bound gives a probability at most $e^{-\beta k(n-k)}+e^{-\beta n^2/4}$ for rank $k$, when $u$ is small in terms of $M$. The sum over $1\le k\le n/2$ tends to zero, and for $k=0$ only $|\mathsf T_0|^2$ has to be bounded, which needs no net.
+
+\emph{From cuts to all matrices.} Fix a realisation satisfying the norm bound and \eqref{eq:cuts}. \phantomsection\label{nt:kappa}Let $B\in\Hb$ have eigenvalues $t_i$ and orthonormal eigenvectors $v_i$, and put $\kappa_{ij}=\sum_{r=1,2}|\langle v_i,Y_rv_j\rangle|^2$. Then
+\[
+E(B)=\sum_{i,j}\kappa_{ij}(t_i+t_j)^2,\qquad\sum_j\kappa_{ij}\le2M^2,
+\]
+and \eqref{eq:cuts} applied to $Q=\sum_{i\in S}v_iv_i^*$ gives $\sum_{i\in S,\,j\notin S}\kappa_{ij}\ge u^2|S|/2$ whenever $|S|\le n/2$. Let $z\in[0,\infty)^n$ vanish outside a set of at most $n/2$ indices. Applying the last bound to the sets $\{z_i^2>\tau\}$ and integrating in $\tau$ gives $\sum_{i<j}\kappa_{ij}|z_i^2-z_j^2|\ge(u^2/2)\sum z_i^2$. On the left use $|z_i^2-z_j^2|=|z_i-z_j|(z_i+z_j)$, the Cauchy--Schwarz inequality and $\sum_{i<j}\kappa_{ij}(z_i+z_j)^2\le4M^2\sum z_i^2$. The result is
+\begin{equation}\label{eq:poincare}
+\sum_iz_i^2\le\frac{16M^2}{u^4}\sum_{i<j}\kappa_{ij}(z_i-z_j)^2 .
+\end{equation}
+\phantomsection\label{nt:median}Let $\mathsf m$ be a median of $|t_1|,\dots,|t_n|$ and apply \eqref{eq:poincare} to $z_i=(|t_i|-\mathsf m)_+$ and to $z_i=(\mathsf m-|t_i|)_+$. The two squared differences add up to at most $(|t_i|-|t_j|)^2\le(t_i+t_j)^2$, so $\sum_i(|t_i|-\mathsf m)^2\le(8M^2/u^4)E(B)$. \phantomsection\label{nt:J}With $J=\sgn B$, where $\sgn0=1$, this says
+\begin{equation}\label{eq:BJ}
+\|B-\mathsf mJ\|\le c_2E(B)^{1/2},\qquad c_2=2\sqrt2\,M/u^2 .
+\end{equation}
+Now $J=\pm(I-2Q)$, where $Q$ is the spectral projection of $B$ for the less frequent sign, so $\{Y,J\}=\pm2\bigl((I-Q)Y(I-Q)-QYQ\bigr)$ and hence $E(J)=4|\mathsf T_Q|^2\ge4u^2n$. Since $E(C)^{1/2}\le2\sqrt2\,M\|C\|$, the triangle inequality and \eqref{eq:BJ} give
+\[
+2u\sqrt n\,\mathsf m\le E(\mathsf mJ)^{1/2}\le E(B)^{1/2}+2\sqrt2\,M\|B-\mathsf mJ\|\le(1+2\sqrt2\,Mc_2)E(B)^{1/2}.
+\]
+Finally $\|B\|\le\mathsf m\sqrt n+\|B-\mathsf mJ\|\le\bigl(c_2+(1+2\sqrt2\,Mc_2)/(2u)\bigr)E(B)^{1/2}$.
+\end{proof}
+
+The lower bound is special to the noncomposite situation at degree two. For $p=x^2$ \phantomsection\label{nt:smin}one has $\smin(D^*)=\min_{i,j}|\theta_i+\theta_j|$, with $\smin$ the smallest singular value, where $\theta_i$ are the eigenvalues of $X$, and this tends to zero. It also fails for the cubic noncomposite polynomial $xyx$. If $v$ is a unit eigenvector of $X$ with eigenvalue $\theta$ of smallest modulus and $B=vv^*$, then $D^*B=(\theta(Yvv^*+vv^*Y),\theta^2vv^*)$ has norm at most $(2\|Y\|_\op+|\theta|)\,|\theta|$, and $\theta\to0$. \Cref{fig:smin} shows the two behaviours.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_smin.pdf}
+\caption{The smallest singular value of $D_X^*$, $\beta=2$: median (solid) and minimum (dotted) over between $400$ samples at $n\le12$ and $10$ samples at $n=64$. It stays away from zero for $xy+yx$ and $x^2+y$, the cases of \cref{lem:gap}, and decays for the composite $x^2$ and for the cubic $xyx$.}
+\label{fig:smin}
+\end{figure}
+
+\section{Moving the eigenvalues near one energy}\label{sec:lift}
+
+\phantomsection\label{nt:energy}
+For a finite measure $\nu$ on $\R$ and $f\in C_c^\infty(\R)$ let
+\[
+\cE_\nu(f)=\int f^2\,d\nu+\iint\bigl(f^{[1]}(x,y)\bigr)^2\,d\nu(x)\,d\nu(y),
+\]
+where $f^{[1]}(x,y)=(f(x)-f(y))/(x-y)$ for $x\ne y$ and $f^{[1]}(x,x)=f'(x)$. Recall that $\mu_n$ is the empirical measure of $A$.
+
+\begin{lemma}\label{lem:lift}
+\phantomsection\label{nt:lift}Let $p$ be noncomposite. There are a constant $C_1$ and, for each $n$, a Lipschitz function $\chi:\Hb^m\to[0,1]$ with compact support and $\P(\chi(X)=1)\to1$, such that for every $f\in C_c^\infty(\R)$ the vector field $V=\chi D^*(DD^*)^{-1}f(A)/n$ satisfies
+\begin{equation}\label{eq:lift}
+dA[V]=\chi f(A)/n,\qquad n\|V\|^2+\|dV\|_\HS^2\le C_1\,\cE_{\mu_n}(f)\quad\text{almost everywhere},
+\end{equation}
+where $\|dV\|_\HS$ is the Hilbert--Schmidt norm of the derivative of $V:\Hb^m\to\Hb^m$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:K}Let $s$ be as in \cref{lem:gap} and let $\mathsf K$ be the compact set of $X$ with $\max_r\|X_r\|_\op\le10$ and $\smin(D_X^*)\ge s$. Both $\max_r\|X_r\|_\op$ and $\smin(D_X^*)$ are Lipschitz in $X$, so for a small fixed $\ell_0>0$ the points within distance $2\ell_0$ of $\mathsf K$ satisfy $\|X_r\|_\op\le11$ and $\smin(D_X^*)\ge s/2$. Set $\chi(X)=\max\bigl(0,\min(1,2-\dist(X,\mathsf K)/\ell_0)\bigr)$, and $\chi=0$ if $\mathsf K$ is empty. Then $\P(\chi=1)\ge\P(X\in\mathsf K)\to1$. The identity $dA[V]=DV=\chi f(A)/n$ is clear.
+
+\phantomsection\label{nt:S}On the support of $\chi$ put $S=(DD^*)^{-1}$ and $R=D^*S$, so that $\|R\|_\op\le2/s$ and $DR=I$. The bound for $\|V\|$ is immediate, since $\|f(A)\|^2=n\int f^2d\mu_n$. The derivative of $V=\chi Rf(A)/n$ in a direction $H\in\Hb^m$ has three terms. The first, $d\chi[H]\,Rf(A)/n$, is of rank one as a function of $H$, and its squared Hilbert--Schmidt norm is at most $4\|f(A)\|^2/(\ell_0sn)^2$, which is $O(n^{-1}\int f^2d\mu_n)$.
+
+The second is $\chi\,dR[H]\,B$ with $B=f(A)/n$. \phantomsection\label{nt:DH}Let $D_H$ be the derivative of $D$ in the direction $H$, so $D_HG=\sum_ra_r\{H_r,G_r\}$ and $D_H^*U=(a_r\{H_r,U\})_r$. Differentiating $R=D^*(DD^*)^{-1}$ gives
+\[
+dR[H]\,B=(I-RD)\,D_H^*SB-R\,D_H\,RB .
+\]
+Here $I-RD$ is an orthogonal projection. \phantomsection\label{nt:JU}For $U\in\Hb$ let $\cJ_U:\Hb\to\Hb$, $\cJ_UG=UG+GU$. If $u_i$ are the eigenvalues of $U$, then $\|\cJ_U\|_\HS^2\le\sum_{i,j}(u_i+u_j)^2\le4n\|U\|^2$. The map $H\mapsto D_H^*SB$ is $H\mapsto(a_r\cJ_{SB}H_r)_r$ and the map $H\mapsto D_HRB$ is $H\mapsto\sum_ra_r\cJ_{(RB)_r}H_r$. Both therefore have squared Hilbert--Schmidt norm $O(n\|B\|^2)$, and $n\|B\|^2=\int f^2d\mu_n$.
+
+The third term is $\chi R\,df(A)[DH]/n$. By the formula of Daleckii and Krein \cite[Theorem V.3.3]{Bhatia}, in an eigenbasis of $A$ the derivative of $U\mapsto f(U)$ multiplies the entry $(i,j)$ by $f^{[1]}(\lambda_i,\lambda_j)$. Since $D$ is bounded on the support of $\chi$, the squared Hilbert--Schmidt norm of the third term is
+\[
+O\Bigl(n^{-2}\sum_{i,j}f^{[1]}(\lambda_i,\lambda_j)^2\Bigr)=O\Bigl(\iint(f^{[1]})^2\,d\mu_n\,d\mu_n\Bigr).\qedhere
+\]
+\end{proof}
+
+\phantomsection\label{nt:delta}
+Let $\delta V=(\beta n/2)\langle X,V\rangle-\operatorname{div}V$ be the Gaussian divergence on $\Hb^m$. For Lipschitz $V$ with compact support and bounded locally Lipschitz $F$ one has, by integration by parts and mollification,
+\begin{equation}\label{eq:ibp}
+\E\,dF[V]=\E\,F\,\delta V,\qquad\E(\delta V)^2=\frac{\beta n}{2}\E\|V\|^2+\E\Tr\bigl((dV)^2\bigr).
+\end{equation}
+Since $\Tr((dV)^2)\le\|dV\|_\HS^2$, \cref{lem:lift} gives
+\begin{equation}\label{eq:div}
+\E(\delta V)^2\le C_1\,\E\,\cE_{\mu_n}(f).
+\end{equation}
+
+\section{Cutoffs of small energy}\label{sec:cutoff}
+
+\begin{lemma}\label{lem:capacity}
+Let $\mu$ be a probability measure with a bounded density on $(b-2\ell,b+2\ell)$. There are $f_1,f_2,\ldots\in C_c^\infty(\R)$ with $0\le f_k\le1$, supported in $(b-\ell,b+\ell)$ and equal to $1$ near $b$, such that $\cE_\mu(f_k)\to0$. In fact $\cE_\mu(f_k)=O(1/k)$.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{nt:g}Fix $g\in C_c^\infty((-1,1))$ with $0\le g\le1$ and $g=1$ on $[-1/2,1/2]$, put $s_j=\ell2^{-j}$, $g_j(x)=g((x-b)/s_j)$ and $f_k=k^{-1}\sum_{j=1}^kg_j$. Then $f_k=1$ near $b$ and $f_k$ vanishes outside $(b-\ell/2,b+\ell/2)$. A point $x\ne b$ lies in the support of at most $\log_2(\ell/|x-b|)+1$ of the $g_j$, so $f_k(x)=O_x(1/k)$; more precisely $\int f_k^2\,d\mu=O(1/k)$ because the density is bounded near $b$ and $\sum_{i,j}\int g_ig_j=O(\ell)$.
+
+For the double integral let $I=(b-2\ell,b+2\ell)$. If one of $x,y$ is outside $I$ and $f_k(x)\neq f_k(y)$ then $|x-y|\ge\ell$, so these pairs contribute at most $4\ell^{-2}\int f_k^2d\mu$. On $I\times I$ we bound the density by a constant and enlarge the domain to $\R^2$, which gives a multiple of $\int_\R h^{-2}\int_\R|\Delta_hf_k(x)|^2dx\,dh$ with $\Delta_hf(x)=f(x+h)-f(x)$. Expanding the square, it is enough to show that for $s=s_i\le t=s_j$
+\[
+\int_\R\int_\R|\Delta_hg_i\,\Delta_hg_j|\,dx\,\frac{dh}{h^2}\le C\,\frac st\Bigl(1+\log\frac ts\Bigr),
+\]
+since $\sum_{i,j\le k}2^{-|i-j|}(1+|i-j|)=O(k)$ and there is a factor $k^{-2}$. Now $\int|\Delta_hg_i|\,dx\le C\min(s,|h|)$ and $\sup|\Delta_hg_j|\le C\min(1,|h|/t)$. The integral of $\min(s,|h|)\min(1,|h|/t)h^{-2}$ over $|h|<s$, $s<|h|<t$ and $|h|>t$ is $2s/t$, $2(s/t)\log(t/s)$ and $2s/t$.
+\end{proof}
+
+If $\mu$ has a density bounded below near $b$, the order $1/\log(1/r)$ cannot be improved for cutoffs that equal $1$ on an interval of length $r$; this is the capacity of a short interval for the Dirichlet form of order one half on the line. \Cref{fig:cutoffs} shows the functions for the law of the anticommutator.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_cutoffs.pdf}
+\caption{The cutoffs of \cref{lem:capacity} with $b=0$ and $\ell=1/2$, and their energy for the limit law $\mu$ of $XY+YX$, computed by quadrature.}
+\label{fig:cutoffs}
+\end{figure}
+
+\section{Proof of the independence theorems}\label{sec:proofs}
+
+\begin{lemma}\label{lem:mixing}
+For $\beta\in\{1,2\}$ the process $\Sine_\beta$ is mixing under translations.
+\end{lemma}
+
+\begin{proof}
+For determinantal processes this is classical \cite{Soshnikov}; the following argument covers both cases. \phantomsection\label{nt:rhok}Let $\rho_k$ be the correlation functions of $\Sine_\beta$. For $\beta=2$, $\rho_k=\det[S(x_i-x_j)]$ with $S(x)=\sin(\pi x)/(\pi x)$, and $0\le\rho_k\le1$. For $\beta=1$, $\rho_k$ is the Pfaffian of a $2k\times2k$ matrix built from $S(x_i-x_j)$, $S'(x_i-x_j)$ and $\int_0^{x_i-x_j}S-\frac12\sgn(x_i-x_j)$ \cite[Section 3.9]{AGZ}. All entries are bounded, so Hadamard's inequality gives $\rho_k\le C^kk^{k/2}$, and all tend to zero as $|x_i-x_j|\to\infty$. Consequently, in both cases, $\rho_{k+l}(x,y+\tau)\to\rho_k(x)\rho_l(y)$ as $\tau\to\infty$ for $x\in\R^k$, $y\in\R^l$.
+
+\phantomsection\label{nt:phi}Let $\varphi,\psi\ge0$ be continuous with compact support, $g=1-e^{-\varphi}$, $h=1-e^{-\psi}$ and $h_\tau(x)=h(x-\tau)$. For large $\tau$ the supports of $g$ and $h_\tau$ are disjoint and
+\[
+\E\,e^{-\xi(\varphi)-\xi(\psi(\cdot-\tau))}=\sum_{k,l\ge0}\frac{(-1)^{k+l}}{k!\,l!}\int g^{\otimes k}\otimes h_\tau^{\otimes l}\,\rho_{k+l},\qquad\xi\sim\Sine_\beta .
+\]
+The bound $(k+l)^{(k+l)/2}\le C^{k+l}\sqrt{k!\,l!}$ shows that the series is dominated by a convergent one, uniformly in $\tau$. Passing to the limit term by term gives $\E e^{-\xi(\varphi)}\,\E e^{-\xi(\psi)}$, and the exponential functionals span a dense subspace of the square integrable functions of $\xi$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:exterior}]
+\phantomsection\label{nt:U}
+Let $\rho$ be the density near $b$. For $\tau\in\R$ let $U_{n,\tau}=\exp\bigl(-\sum_i\varphi(n\rho(b)(\lambda_i-b)+\tau)\bigr)$. Choose $\ell\le d/2$ so small that $\rho$ is bounded on $(b-2\ell,b+2\ell)$, let $f=f_k$ be a cutoff of \cref{lem:capacity} and $V$ the field of \cref{lem:lift}. Fix $T>0$.
+
+For $g\in C^1$ one has $d\,\Tr g(A)[V]=\Tr\bigl(g'(A)\,dA[V]\bigr)=(\chi/n)\sum_ig'(\lambda_i)f(\lambda_i)$. Take $g(x)=\varphi(n\rho(b)(x-b)+\tau)$ with $|\tau|\le T$. For $n$ large, depending on $k$, $g'(x)\ne0$ forces $f(x)=1$, and therefore
+\begin{equation}\label{eq:move}
+dU_{n,\tau}[V]=\chi\,\rho(b)\,\partial_\tau U_{n,\tau}.
+\end{equation}
+Next choose a smooth $q(x)=(x-b)\eta(x)$, where $0\le\eta\le1$, $\eta=0$ for $|x-b|\le d/2$ and $\eta=1$ for $|x-b|\ge d$. An eigenvalue $q(\lambda)$ of $q(A)$ has modulus at least $d$ exactly when $|\lambda-b|\ge d$, and then $q(\lambda)=\lambda-b$. So $\cG_{n,d}(b)$ is contained in the $\sigma$-field of $q(A)$. Moreover $d\,q(A)[V]=(\chi/n)\,q'(A)f(A)=0$, because $dA[V]$ commutes with $A$ and $q'$ vanishes on the support of $f$. Hence for every smooth $h:\Hb\to[-1,1]$ with bounded derivative the function $F_\tau=h(q(A))\,U_{n,\tau}$ satisfies $dF_\tau[V]=\chi\,\rho(b)\,\partial_\tau F_\tau$. Writing $F_\tau-F_0=(1-\chi)(F_\tau-F_0)+\rho(b)^{-1}\int_0^\tau dF_\sigma[V]\,d\sigma$, then using \eqref{eq:ibp}, $|F_\tau-F_0|\le1$ and \eqref{eq:div}, we obtain for $|\tau|\le T$
+\begin{equation}\label{eq:key}
+\bigl|\E\,h(q(A))\,(U_{n,\tau}-U_{n,0})\bigr|\le\P(\chi<1)+\frac{T}{\rho(b)}\bigl(C_1\,\E\,\cE_{\mu_n}(f)\bigr)^{1/2}.
+\end{equation}
+The right-hand side does not depend on $h$. Smooth functions with values in $[-1,1]$ are dense, in $L^1$ of the law of $q(A)$, in the Borel functions with such values, so \eqref{eq:key} holds with $h(q(A))$ replaced by any $\cG_{n,d}(b)$-measurable $H_n$ with $|H_n|\le1$. Since $\mu_n\to\mu_p$, we have $\E\,\cE_{\mu_n}(f)\to\cE_{\mu_p}(f)$. Letting first $n\to\infty$ and then $k\to\infty$ shows
+\begin{equation}\label{eq:shift}
+\sup_{|H_n|\le1,\ H_n\in\cG_{n,d}(b)}\bigl|\E\,H_n(U_{n,\tau}-U_{n,0})\bigr|\longrightarrow0\qquad(\tau\in\R).
+\end{equation}
+
+\phantomsection\label{nt:c}Let $\mathsf c=\E e^{-\Sine_\beta(\varphi)}$ and $H_n=\sgn\bigl(\E[U_{n,0}\mid\cG_{n,d}(b)]-\mathsf c\bigr)$. The left side of \eqref{eq:exterior} is $\E\,H_n(U_{n,0}-\mathsf c)$. Suppose it does not tend to zero, and pass to a subsequence along which it stays away from zero and $(\xi_{n,b},H_n)$ converges in distribution to some $(\xi,H)$, where $\xi$ is $\Sine_\beta$ and $|H|\le1$. \phantomsection\label{nt:phitau}With $\varphi_\tau=\varphi(\cdot+\tau)$, \eqref{eq:shift} gives $\E\,He^{-\xi(\varphi_\tau)}=\E\,He^{-\xi(\varphi)}$ for every $\tau$. Averaging over $\tau\in[0,T]$ and letting $T\to\infty$, the mean ergodic theorem and \cref{lem:mixing} give $\E\,He^{-\xi(\varphi)}=\mathsf c\,\E H$. Hence $\E H_n(U_{n,0}-\mathsf c)\to0$ along the subsequence, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:joint}]
+Induct on $k$. \phantomsection\label{nt:d}Let $\varphi_1,\dots,\varphi_k\ge0$ be smooth with compact support, let $d=\min_{j<k}|e_j-e_k|/2$ and $Y_n=\prod_{j<k}e^{-\xi_{n,e_j}(\varphi_j)}$. For $n$ large, $Y_n$ depends only on the eigenvalues near $e_1,\dots,e_{k-1}$, so it is $\cG_{n,d}(e_k)$-measurable. By \cref{thm:exterior},
+\[
+\E\,Y_n\,e^{-\xi_{n,e_k}(\varphi_k)}=\E\,Y_n\;\E\,e^{-\Sine_\beta(\varphi_k)}+o(1),
+\]
+and by induction $\E Y_n\to\prod_{j<k}\E e^{-\Sine_\beta(\varphi_j)}$. Convergence of these Laplace functionals, together with tightness of each coordinate, gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:generic}]
+The variables $X_r$ satisfy the assumptions of \cite[Definition 1.1]{GHW}. By \cite[Theorem 1.4]{GHW} there is a finite set outside of which every bulk energy has one-window universality; in our normalisation this says that $\xi_{n,E}\to\Sine_\beta$. By \cite[Proposition 3.3]{GHW} their regularity condition holds at all bulk energies outside a finite set, and then the density of $\mu_p$ is real analytic near $E$ \cite[Lemma 3.6]{GHW}. So outside the union $\mathcal X_p$ of the two finite sets every bulk energy is a sine energy, and \cref{thm:joint} applies.
+\end{proof}
+
+The content of \cref{thm:exterior} can be seen at finite size. \Cref{fig:exterior} takes $b=0$, $d=1/2$ and the anticommutator. For small $n$ the number of eigenvalues between $-d$ and $d$ fluctuates by a few units while the window holds a comparable number of points, and the window is visibly correlated with the outside. The dependence disappears as $n$ grows.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_exterior.pdf}
+\caption{$p=xy+yx$, $\beta=2$, $b=0$, $d=1/2$ and $\varphi(x)=2\exp\bigl(1-(1-x^2)^{-1}\bigr)$ on $(-1,1)$; $U=e^{-\xi_{n,0}(\varphi)}$. Sample sizes run from $10^6$ ($n=8,16$) to $3\cdot10^4$ ($n=256$). Left: Monte Carlo estimates of a lower bound for $\E|\E[U\mid\mathcal H]-\E U|$, where $\mathcal H\subset\cG_{n,d}(0)$ records the numbers of eigenvalues below $-d$ and above $d$, and then in addition the fifth of their sum. The sign of $\E[U\mid\mathcal H]-\E U$ is estimated from half of the samples and the average is taken over the other half. Right: $\E U$ given the number of eigenvalues in $(-d,d)$, against that number centred and divided by its standard deviation; the dotted line is $\E e^{-\Sine_2(\varphi)}$.}
+\label{fig:exterior}
+\end{figure}
+
+\section{The anticommutator}\label{sec:anti}
+
+\phantomsection\label{nt:xy}Put $x=(X+Y)/\sqrt2$ and $y=(X-Y)/\sqrt2$, which are again independent Gaussian matrices of the same ensemble. Then $XY+YX=x^2-y^2$, a noncomposite polynomial in the diagonal form \eqref{eq:diagonal}. It suffices, by \cref{thm:joint}, to show that every $E\in(-\lambda_*,\lambda_*)$ is a sine energy. We use the criterion of \cite[Proposition 6.3]{GHW}.
+
+\phantomsection\label{nt:pencil}
+The self-adjoint pencil
+\[
+\Pi(x,y)=\begin{pmatrix}0&-x&-y\\-x&-1&0\\-y&0&1\end{pmatrix}=K_0-K_1x-K_2y,
+\]
+with $K_0=\diag(0,-1,1)$, $K_1=e_1e_2^*+e_2e_1^*$ and $K_2=e_1e_3^*+e_3e_1^*$, has the Schur complement $x^2-y^2$ with respect to its first entry. The realisation of $(x^2-y^2-1)^{-1}$ that it defines is minimal in the sense of \cite[Definition 2.6]{GHW}: with $A_r=(K_0-e_1e_1^*)^{-1}K_r$ the vectors $e_1,A_1e_1,A_2e_1$ span $\C^3$, and so do $e_1^*,e_1^*A_1,e_1^*A_2$.
+
+\phantomsection\label{nt:Mz}For $\Imop z>0$ let $M(z)=(\mathrm{id}\otimes\tau)(\Pi(s_1,s_2)-ze_1e_1^*)^{-1}$, where $\tau$ is the trace on the algebra generated by $s_1,s_2$. It solves $M^{-1}=K_0-ze_1e_1^*-\Phi[M]$ with $\Phi[T]=K_1TK_1+K_2TK_2$, and $M_{11}(z)=\int(t-z)^{-1}\mu_p(dt)$ \cite[Lemma 3.1]{GHW}. \phantomsection\label{nt:w}Since $s_1$ and $-s_1$ have the same law, as do $s_2$ and $-s_2$, $M$ is diagonal, $M=\diag(w,r_2,r_3)$, and the equation reads
+\[
+\frac1w=-z-r_2-r_3,\qquad r_2=\frac{-1}{1+w},\qquad r_3=\frac1{1-w},
+\]
+that is,
+\begin{equation}\label{eq:cubic}
+zw^3-w^2-zw-1=0,\qquad\Imop w>0 .
+\end{equation}
+This cubic is due to Nica and Speicher, who obtained it for the commutator $i(s_1s_2-s_2s_1)$ \cite[(1.15)]{NiSp}; its law is that of $s_1s_2+s_2s_1$ \cite[Proposition 1.10]{NiSp}. See also \cite[(6)]{Anderson}. Taking imaginary parts in the first of the three equations gives
+\begin{equation}\label{eq:ward}
+1=|w|^2\Bigl(\frac{\Imop z}{\Imop w}+|r_2|^2+|r_3|^2\Bigr).
+\end{equation}
+In particular $|wr_2|,|wr_3|<1$, and since $|r_2|^2+|r_3|^2\ge4/(|1+w|^2+|1-w|^2)=2/(1+|w|^2)$, also $|w|<1$.
+
+\emph{Boundary values.} Let $z\to E\in(-\lambda_*,\lambda_*)$. Every limit point $w_0$ of $w(z)$ has $|w_0|\le1$, satisfies \eqref{eq:cubic} with $z=E$, and is different from $0$ and $\pm1$. If $w_0$ were real, then with $t=|w_0|\in(0,1)$ we would get $|E|=(1+t^2)/(t-t^3)$. The derivative of the right side has the sign of $t^4+4t^2-1$, so its minimum is at $t^2=\sqrt5-2$, where it equals $\lambda_*$. Hence $w_0$ is not real, and as \eqref{eq:cubic} has at most one root in the upper half-plane, $w(z)$ converges to that root $w(E)$; for $E=0$ it is $i$. The root is simple, so $\rho(E)=\Imop w(E)/\pi$ is positive and analytic on $(-\lambda_*,\lambda_*)$.
+
+\emph{Stability.} \phantomsection\label{nt:stab}For diagonal $M'=\diag(w',r_2',r_3')$ let $\mathsf B_{M,M'}[T]=T-M\Phi[T]M'$ on $3\times3$ matrices. Here
+\[
+\Phi[T]=\begin{pmatrix}T_{22}+T_{33}&T_{21}&T_{31}\\T_{12}&T_{11}&0\\T_{13}&0&T_{11}\end{pmatrix},
+\]
+so $\mathsf B_{M,M'}$ is the identity on the entries $(2,3)$ and $(3,2)$; for $j=2,3$ it acts on the pair of entries $(1,j),(j,1)$ by a $2\times2$ matrix of determinant $1-ww'r_jr_j'$; and on the diagonal entries it has determinant $1-ww'(r_2r_2'+r_3r_3')$.
+
+Condition (R) of \cite[Definition 3.2]{GHW} asks for bounds on $\|M(z)\|$, $\|\mathsf B_{M,M}^{-1}\|$ and $\|M(z)^{-1}\|/(1+|z|)$ for $\Imop z>0$ and $\Re z$ near $E$. The first and third follow from $|w|\le1$, from the fact that $w$ stays away from $\pm1$, and from $|w|\le1/\Imop z$. For the second, $|wr_j|<1$ when $\Imop z>0$, and also in the limit by \eqref{eq:ward}, since both $wr_2$ and $wr_3$ are nonzero. The diagonal determinant is $1-w^2(r_2^2+r_3^2)$. For $\Imop z>0$ it is nonzero by \eqref{eq:ward}. On the boundary $|w|^2(|r_2|^2+|r_3|^2)=1$, and it could vanish only if $r_2/r_3$ were real; but $r_2/r_3=(w-1)/(w+1)$ is not real when $\Imop w>0$. As $\Imop z\to\infty$, $\mathsf B_{M,M}$ tends to an invertible map. Compactness gives the bound.
+
+\phantomsection\label{nt:Mpm}Condition (S) of \cite[Definition 3.2]{GHW} concerns $\mathsf B_{M_+,M_-}$ and $\mathsf B_{M_-,M_+}$, where $M_+=M(E+i0)$ and $M_-=M_+^*$. Now the determinants on the pairs are $1-|wr_j|^2\ne0$, while the diagonal determinant $1-|w|^2(|r_2|^2+|r_3|^2)$ vanishes by \eqref{eq:ward}. \phantomsection\label{nt:Q}The kernel is one dimensional, given by $T_{22}=|r_2|^2T_{11}$ and $T_{33}=|r_3|^2T_{11}$, and it is spanned by
+\[
+\mathsf Q=\Imop M_+=(\Imop w)\diag\bigl(1,|r_2|^2,|r_3|^2\bigr)>0,
+\]
+with $\Tr(\Phi[\mathsf Q]\,\mathsf Q)=2(\Imop w)^2(|r_2|^2+|r_3|^2)>0$. So (R) and (S) hold at every $E\in(-\lambda_*,\lambda_*)$, and \cite[Proposition 6.3]{GHW} gives $\xi_{n,E}\to\Sine_\beta$. This proves \cref{thm:anti}. \qed
+
+\Cref{fig:stability} displays the quantities in (R) and (S) on the boundary, and \cref{fig:gue,fig:goe} the resulting spacing laws.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_stability.pdf}
+\caption{The solution $M(E+i0)$ over the support. Left: $|w|$ and the two off-diagonal contraction factors $|wr_2|,|wr_3|$. Right: the modulus of the diagonal determinant in condition (R), which vanishes only at the edges $\pm\lambda_*$.}
+\label{fig:stability}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_spacing_gue.pdf}
+\caption{Nearest neighbour spacings of $XY+YX$ for $\beta=2$, $n=400$, $4000$ samples, over pairs with midpoint within $0.15$ of $E$, each rescaled by $n\rho$ at its midpoint. The curve is the spacing density of $\Sine_2$, computed from the Fredholm determinant of the sine kernel.}
+\label{fig:gue}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_spacing_goe.pdf}
+\caption{The same for $\beta=1$. The curve is the Wigner surmise $(\pi s/2)e^{-\pi s^2/4}$, a close approximation of the spacing density of $\Sine_1$.}
+\label{fig:goe}
+\end{figure}
+
+\section{Composite polynomials}\label{sec:composite}
+
+\begin{proof}[Proof of \cref{thm:composite}]
+By \cref{lem:gap}, $\|q(X)\|_\op$ is bounded with probability tending to one, and by strong convergence \cite{HT,Schultz} the spectrum of $q(X)$ lies, with probability tending to one, in any fixed neighbourhood of $\supp\mu_q$. \phantomsection\label{nt:theta}Let $\theta_1,\dots,\theta_n$ be the eigenvalues of $q(X)$, so that $\lambda_i=F(\theta_i)$. If $n\sigma|F(\theta_i)-E|$ stays bounded, then $\theta_i$ is therefore close to some $e\in\mathcal B$. Near such a point $F$ is a diffeomorphism, and writing $\theta_i=e+x/(n\rho(e))$ with $x$ bounded,
+\[
+n\sigma\bigl(F(\theta_i)-E\bigr)=\sgn(F'(e))\,\frac{x}{w_e}+O(1/n).
+\]
+Hence for $\varphi\in C_c(\R)$
+\[
+\sum_i\varphi\bigl(n\sigma(\lambda_i-E)\bigr)=\sum_{e\in\mathcal B}\sum_i\varphi\Bigl(\sgn(F'(e))\,\frac{n\rho(e)(\theta_i-e)}{w_e}\Bigr)+o(1)
+\]
+in probability, the errors being controlled by the tightness of the numbers of points in bounded windows. By \cref{thm:joint}, applied to $q$, the windows at the points of $\mathcal B$ converge jointly to independent copies of $\Sine_\beta$. Since $\Sine_\beta$ is invariant under reflection, the term for $e$ converges to $\Sine_\beta^e(\varphi)$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\paragraph{Higher degree.} The degree of $p$ enters mainly through \cref{lem:gap}, and we have seen that it fails for $xyx$, to which \cite{GHW} applies. The proof needs less than a right inverse of $D$: it is enough to find fields $V$ with $dA[V]=f(A)/n$ for the cutoffs $f$ of \cref{lem:capacity} and with $n\|V\|^2+\|dV\|_\HS^2$ controlled as in \eqref{eq:lift}. For which noncomposite polynomials do such fields exist?
+
+\paragraph{Commutators and complex coefficients.} The coefficient matrix of $i(xy-yx)$ is Hermitian but not real symmetric, and no orthogonal change of variables brings it to the form \eqref{eq:diagonal}. Here \cref{lem:gap} fails for an exact reason: the trace of $i(XY-YX)$ vanishes identically, so $D^*I=0$, and no deformation of $(X,Y)$ can move the eigenvalues near one energy alone. Can one compensate on the far eigenvalues in a way that preserves \eqref{eq:shift}?
+
+\paragraph{Rates.} The estimate \eqref{eq:key} with the cutoffs of \cref{lem:capacity} cannot be expected to give an error of smaller order than $(\log n)^{-1/2}$. The cutoff must equal $1$ on a window of size $1/n$. If $\mu_n$ behaves at that scale like a measure with a density bounded below, then the energy of the cutoff is at least of order $1/\log n$. The correlation between the window counts in \cref{fig:corr} is already small at moderate $n$. What is the true rate?
+
+\paragraph{Nearby energies.} Do the windows at $e$ and $e+d_n$ remain asymptotically independent whenever $d_n\to0$ and $nd_n\to\infty$? In the proof $n\to\infty$ before the number of scales in the cutoff grows. For $d_n\to0$ one has to use about $\log(nd_n)$ scales at once, and then $\E\,\cE_{\mu_n}(f)$ has to be bounded uniformly in $n$ down to the scale $1/n$, which requires estimates for the number of eigenvalues in microscopic windows.
+
+\paragraph{Wigner matrices and edges.} Does \cref{thm:joint} hold for Wigner matrices with general entry laws? The proof integrates by parts in the Gaussian measure, in \eqref{eq:ibp}. Are the fluctuations at the two edges $\pm\lambda_*$ of the anticommutator asymptotically independent? For the two extreme eigenvalues of the Gaussian unitary ensemble itself this is known \cite{BDN,Bornemann}. For the anticommutator the input of \cite{GHW} is not available at the edges: their theorem concerns bulk energies, and they expect that a similar strategy may apply at regular edges \cite[Section 1]{GHW}. Also, the eigenvalues would have to be moved by $n^{-2/3}$ instead of $1/n$.
+
+\section*{Code and data availability}
+The proofs use no computation. The source of this paper, the programs \texttt{sim.py} and \texttt{sim2.py} that generate the random samples, and the program \texttt{figures.py} that draws the figures from them are at \url{https://github.com/yspennstate/independent-energies-gaussian-quadratic-polynomials}. The samples are not stored there. Running the three programs in this order generates them again from fixed random seeds and draws the figures. The research project in which this work was done uses Math Brain (\url{https://github.com/yspennstate/math-brain-public}).
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the project, its goals and its list of problems, from which the question of independence of the local spectra of $XY+YX$ at distinct energies was taken, and directed the work of the agents. Results known before this work include the limit law of $XY+YX$~\cite{NiSp}, the one-window universality of~\cite{GHW} and, for the Gaussian unitary ensemble itself, independence in distinct windows~\cite{BDN}. For composite polynomials, superpositions of independent bulk processes had been expected~\cite[Section 1]{GHW}. The theorems of \cref{sec:intro} are the contribution of this paper, and they use~\cite{GHW} for the one-window statistics.
+Two agents had separate roles. An OpenAI Codex agent developed a first proof, for the anticommutator, and wrote it out. A Claude (Anthropic) agent (Claude Sonnet 5.6) read that proof as a hostile referee and derived every step again. It extended the proof to the polynomials of \eqref{eq:p}, to real symmetric matrices and to composite polynomials. It compared the statements taken from~\cite{GHW} with that paper, searched the literature, ran the simulations, drew the figures, compared the bibliography with the records of arXiv and Crossref, and drafted the manuscript.
+All statements of this paper are proved above or quoted with a reference. The simulations illustrate the theorems and enter no proof. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[AGZ]{AGZ} G.~W. Anderson, A.~Guionnet and O.~Zeitouni, \emph{An Introduction to Random Matrices}, Cambridge Studies in Advanced Mathematics 118, Cambridge University Press, 2010. \url{https://doi.org/10.1017/CBO9780511801334}.
+\bibitem[An]{Anderson} G.~W. Anderson, A local limit law for the empirical spectral distribution of the anticommutator of independent Wigner matrices, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 51 (2015), no.~3, 809--841. \url{https://arxiv.org/abs/1308.4668}.
+\bibitem[BDN]{BDN} P.~Bianchi, M.~Debbah and J.~Najim, Asymptotic independence in the spectrum of the Gaussian unitary ensemble, \emph{Electron. Commun. Probab.} 15 (2010), 376--395. \url{https://arxiv.org/abs/0811.0979}.
+\bibitem[Bh]{Bhatia} R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in Mathematics 169, Springer, 1997. \url{https://doi.org/10.1007/978-1-4612-0653-8}.
+\bibitem[BH]{BH} P.~Bourgade and J.~Huang, Loop equations characterize random matrix statistics, preprint, 2026. \url{https://arxiv.org/abs/2607.07617}.
+\bibitem[Bo]{Bornemann} F.~Bornemann, Asymptotic independence of the extreme eigenvalues of Gaussian unitary ensemble, \emph{J. Math. Phys.} 51 (2010), no.~2, 023514. \url{https://doi.org/10.1063/1.3290968}.
+\bibitem[CL]{CheLandon} Z.~Che and B.~Landon, Local spectral statistics of the addition of random matrices, \emph{Probab. Theory Related Fields} 175 (2019), 579--654. \url{https://arxiv.org/abs/1701.00513}.
+\bibitem[EKN]{EKN} L.~Erd\H{o}s, T.~Kr\"uger and Y.~Nemish, Local laws for polynomials of Wigner matrices, \emph{J. Funct. Anal.} 278 (2020), no.~12, 108507.
+\bibitem[FG]{FG} A.~Figalli and A.~Guionnet, Universality in several-matrix models via approximate transport maps, \emph{Acta Math.} 217 (2016), no.~1, 81--176. \url{https://arxiv.org/abs/1407.2759}.
+\bibitem[FKN]{FKN} J.~Fronk, T.~Kr\"uger and Y.~Nemish, Norm convergence rate for multivariate quadratic polynomials of Wigner matrices, \emph{J. Funct. Anal.} 287 (2024), no.~12, 110647.
+\bibitem[GHW]{GHW} A.~Guionnet, J.~Huang and X.~Wang, Bulk universality for polynomials of Wigner matrices, preprint, 2026. \url{https://arxiv.org/abs/2612.10014}.
+\bibitem[Gu]{Gus} J.~Gustavsson, Gaussian fluctuations of eigenvalues in the GUE, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 41 (2005), no.~2, 151--178. \url{https://doi.org/10.1016/j.anihpb.2004.04.002}.
+\bibitem[HT]{HT} U.~Haagerup and S.~Thorbj{\o}rnsen, A new application of random matrices: $\mathrm{Ext}(C^*_{\mathrm{red}}(F_2))$ is not a group, \emph{Ann. of Math.} 162 (2005), 711--775.
+\bibitem[Ji]{Jiang} Y.~Jiang, Asymptotic independence of local eigenvalue distributions in macroscopically distinct regions, preprint, 2011. \url{https://arxiv.org/abs/1110.0810}.
+\bibitem[NS]{NiSp} A.~Nica and R.~Speicher, Commutators of free random variables, \emph{Duke Math. J.} 92 (1998), no.~3, 553--592. \url{https://arxiv.org/abs/funct-an/9612001}.
+\bibitem[Sc]{Schultz} H.~Schultz, Non-commutative polynomials of independent Gaussian random matrices. The real and symplectic cases, \emph{Probab. Theory Related Fields} 131 (2005), 261--309.
+\bibitem[So]{Soshnikov} A.~Soshnikov, Determinantal random point fields, \emph{Russian Math. Surveys} 55 (2000), 923--975.
+\bibitem[Va]{Vas} V.~Vasilchuk, On the asymptotic distribution of the commutator and anticommutator of random matrices, \emph{J. Math. Phys.} 44 (2003), no.~4, 1882--1908. \url{https://doi.org/10.1063/1.1557329}.
+\bibitem[Vo]{Voi} D.~Voiculescu, Limit laws for random matrices and free products, \emph{Invent. Math.} 104 (1991), 201--220.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.41\textwidth} >{\raggedright\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$\beta$ & symmetry class, $1$ real symmetric, $2$ complex Hermitian & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\[3pt]
+$n$, $m$ & matrix size and number of independent matrices & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\[3pt]
+$\Hb$, $\Hb_n^\beta$ & real symmetric or Hermitian $n\times n$ matrices & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\[3pt]
+$\langle\cdot,\cdot\rangle$, $\|\cdot\|$, $\|\cdot\|_\op$ & trace inner product, its norm, operator norm & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\[3pt]
+$X=(X_1,\dots,X_m)$ & independent Gaussian matrices; $X$, $Y$ in the anticommutator & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:model]{p.~\pageref*{nt:model}}} \\[3pt]
+$p$; $c_{rs}$, $b_r$, $c_0$ & the polynomial and its coefficients & \mbox{\cref{sec:intro}} & \eqref{eq:p}, \mbox{\hyperref[nt:poly]{p.~\pageref*{nt:poly}}} \\[3pt]
+$A$, $\lambda_1,\dots,\lambda_n$ & the matrix $p(X)$ and its eigenvalues & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}} \\[3pt]
+$\mu_n$, $\mu_p$, $\mu_q$ & empirical spectral measure and limit laws & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}}, \mbox{\hyperref[nt:comp]{p.~\pageref*{nt:comp}}} \\[3pt]
+$s_1,\dots,s_m$ & free standard semicircular variables & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}} \\[3pt]
+$\Sine_\beta$, $\Sine_\beta^e$ & sine process of intensity one; rescaled copy of intensity $w_e$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:sine]{p.~\pageref*{nt:sine}}}, \mbox{\hyperref[nt:comp]{p.~\pageref*{nt:comp}}} \\[3pt]
+$\rho$ & density of the limit law & \mbox{\cref{sec:intro}} & \cref{def:sine} \\[3pt]
+$\xi_{n,b}$ & rescaled eigenvalue process at $b$ & \mbox{\cref{sec:intro}} & \eqref{eq:xi} \\[3pt]
+$\cG_{n,d}(b)$ & $\sigma$-field of the eigenvalues at distance at least $d$ from $b$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}} \\[3pt]
+$\mathcal X_p$ & finite set of exceptional energies & \mbox{\cref{sec:intro}} & \cref{thm:generic} \\[3pt]
+$\lambda_*$ & right edge of the support for $XY+YX$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:edge]{p.~\pageref*{nt:edge}}} \\[3pt]
+$F$, $q$, $\mathcal B$, $\sigma$, $w_e$ & data of a composite polynomial $F(q)$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[nt:comp]{p.~\pageref*{nt:comp}}} \\[3pt]
+$e_1,\dots,e_k$ & distinct energies at which the windows are taken & \mbox{\cref{sec:intro}} & \cref{thm:joint} \\[3pt]
+$a_r$ & diagonal quadratic coefficients & \mbox{\cref{sec:gap}} & \eqref{eq:diagonal}, \mbox{\hyperref[nt:diag]{p.~\pageref*{nt:diag}}} \\[3pt]
+$C$, $O$, $b'_r$ & coefficient matrix, the rotation that diagonalises it, rotated linear coefficients & \mbox{\cref{sec:gap}} & \mbox{\hyperref[nt:diag]{p.~\pageref*{nt:diag}}} \\[3pt]
+$D$, $D^*$, $D_X$ & differential of $p$ at $X$ and its adjoint & \mbox{\cref{sec:gap}} & \eqref{eq:D}, \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}} \\[3pt]
+$\smin$ & smallest singular value & \mbox{\cref{sec:gap}} & \mbox{\hyperref[nt:smin]{p.~\pageref*{nt:smin}}} \\[3pt]
+$Y_r$, $M$ (in \cref{sec:gap}) & shifted matrices and a bound for their norms & \mbox{\cref{sec:gap}} & \mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}}, \mbox{\hyperref[nt:Mbound]{p.~\pageref*{nt:Mbound}}} \\[3pt]
+$\mathsf O_Q$, $\mathsf T_Q$ & off-block and block-diagonal parts relative to $Q$ & \mbox{\cref{sec:gap}} & Before \eqref{eq:cuts} \\[3pt]
+$h(k)$ & dimension of the space of $k\times k$ matrices in $\Hb$ & \mbox{\cref{sec:gap}} & \mbox{\hyperref[nt:hk]{p.~\pageref*{nt:hk}}} \\[3pt]
+$\kappa_{ij}$, $t_i$, $E(B)$, $J$ & weights, eigenvalues of $B$, quadratic form, sign of $B$ & \mbox{\cref{sec:gap}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}, \mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}}, \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}} \\[3pt]
+$\mathsf m$ & median of $|t_1|,\dots,|t_n|$ & \mbox{\cref{sec:gap}} & \mbox{\hyperref[nt:median]{p.~\pageref*{nt:median}}} \\[3pt]
+$\cE_\nu(f)$, $f^{[1]}$ & energy of $f$ and divided difference & \mbox{\cref{sec:lift}} & \mbox{\hyperref[nt:energy]{p.~\pageref*{nt:energy}}} \\[3pt]
+$\chi$, $V$ & random cutoff and vector field on $\Hb^m$ & \mbox{\cref{sec:lift}} & \mbox{\hyperref[nt:lift]{p.~\pageref*{nt:lift}}} \\[3pt]
+$s$, $\mathsf K$, $\ell_0$ & lower bound for the singular values, compact set where it holds, width of the cutoff & \mbox{\cref{sec:lift}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}} \\[3pt]
+$S$, $R$, $D_H$, $\cJ_U$ & inverse of $DD^*$, right inverse of $D$, derivative of $D$, and the map sending $G$ to $UG+GU$ & \mbox{\cref{sec:lift}} & \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}, \mbox{\hyperref[nt:DH]{p.~\pageref*{nt:DH}}}, \mbox{\hyperref[nt:JU]{p.~\pageref*{nt:JU}}} \\[3pt]
+$\delta V$ & Gaussian divergence & \mbox{\cref{sec:lift}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}} \\[3pt]
+$\ell$, $f_k$ & radius and logarithmic cutoffs & \mbox{\cref{sec:cutoff}} & \cref{lem:capacity} \\[3pt]
+$\mu$ & probability measure with bounded density near $b$ & \mbox{\cref{sec:cutoff}} & \cref{lem:capacity} \\[3pt]
+$g$, $s_j$, $g_j$ & bump function, dyadic radii and rescaled bumps & \mbox{\cref{sec:cutoff}} & \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}} \\[3pt]
+$U_{n,\tau}$, $\varphi_\tau$ & translated exponential test functionals & \mbox{\cref{sec:proofs}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}, \mbox{\hyperref[nt:phitau]{p.~\pageref*{nt:phitau}}} \\[3pt]
+$\rho_k$ & correlation functions of $\Sine_\beta$ & \mbox{\cref{sec:proofs}} & \mbox{\hyperref[nt:rhok]{p.~\pageref*{nt:rhok}}} \\[3pt]
+$d$ (in \cref{sec:proofs}) & half the smallest distance between the energies & \mbox{\cref{sec:proofs}} & \mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}} \\[3pt]
+$\varphi$, $\psi$ & nonnegative continuous test functions with compact support & \mbox{\cref{sec:proofs}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}} \\[3pt]
+$\mathsf c$, $H_n$ & value for the sine process and sign of the centred conditional expectation & \mbox{\cref{sec:proofs}} & \mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}} \\[3pt]
+$x$, $y$ (in \cref{sec:anti}) & the rotated pair $(X\pm Y)\,2^{-1/2}$ & \mbox{\cref{sec:anti}} & \mbox{\hyperref[nt:xy]{p.~\pageref*{nt:xy}}} \\[3pt]
+$\Pi$, $K_0$, $K_1$, $K_2$ & pencil of $x^2-y^2$ & \mbox{\cref{sec:anti}} & \mbox{\hyperref[nt:pencil]{p.~\pageref*{nt:pencil}}} \\[3pt]
+$M(z)$ (in \cref{sec:anti}), $\Phi$ & matrix Dyson solution and self-energy & \mbox{\cref{sec:anti}} & \mbox{\hyperref[nt:Mz]{p.~\pageref*{nt:Mz}}} \\[3pt]
+$w$, $r_2$, $r_3$ & diagonal entries of $M$ & \mbox{\cref{sec:anti}} & \eqref{eq:cubic}, \mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}} \\[3pt]
+$\mathsf B_{M,M'}$, $M_+$, $M_-$, $\mathsf Q$ & stability operators, boundary values, kernel vector & \mbox{\cref{sec:anti}} & \mbox{\hyperref[nt:stab]{p.~\pageref*{nt:stab}}}, \mbox{\hyperref[nt:Mpm]{p.~\pageref*{nt:Mpm}}}, \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}} \\[3pt]
+$\theta_1,\dots,\theta_n$ & eigenvalues of $q(X)$ & \mbox{\cref{sec:composite}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}} \\[3pt]
+\end{longtable}
+
+\end{document}
